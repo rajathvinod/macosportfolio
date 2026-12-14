@@ -1,21 +1,24 @@
 'use client';
 
 import { useOSStore } from '@/store/useOSStore';
-import Image from 'next/image';
+import Image, { type StaticImageData } from 'next/image';
+import BgImg from '../../../public/BgImgRajath.png';
 
 export default function Preview() {
   const { windows } = useOSStore();
   const previewWindow = windows['Preview'];
   const url = previewWindow?.url;
+  const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
 
   // Fallback map if url is not a direct path
-  const imageMap: Record<string, string> = {
-    'portrait.jpg': '/BgImgRajath.png',
-    'STAGE VISUALS': '/BgImgRajath.png', // Fallback for now since no other images exist
-    'COLLAGE': '/BgImgRajath.png'
+  const imageMap: Record<string, StaticImageData> = {
+    'portrait.jpg': BgImg,
+    'STAGE VISUALS': BgImg, // Fallback for now since no other images exist
+    'COLLAGE': BgImg
   };
 
-  const imgSrc = url && imageMap[url] ? imageMap[url] : (url || '/BgImgRajath.png');
+  const resolvedUrl = url && url.startsWith('/') ? `${basePath}${url}` : url;
+  const imgSrc = url && imageMap[url] ? imageMap[url] : (resolvedUrl || BgImg);
 
   return (
     <div className="flex flex-col h-full w-full bg-[#1e1e1e] overflow-hidden">

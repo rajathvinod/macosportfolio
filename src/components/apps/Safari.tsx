@@ -11,6 +11,8 @@ export default function Safari() {
   const safariWindow = windows['Safari'];
   const url = safariWindow?.url;
   const isPdf = url?.endsWith('.pdf');
+  const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
+  const pdfSrc = url && url.startsWith('/') ? `${basePath}${url}` : url;
   const [activeProject, setActiveProject] = useState(0);
 
   return (
@@ -38,7 +40,7 @@ export default function Safari() {
       {/* Safari Content */}
       <div className="flex-1 overflow-auto bg-grid-paper text-gray-900 scroll-smooth relative">
         {isPdf ? (
-          <iframe src={url} className="w-full h-full border-none bg-white" title="PDF Viewer" />
+          <iframe src={pdfSrc} className="w-full h-full border-none bg-white" title="PDF Viewer" />
         ) : !isDevServerRunning ? (
           <div className="flex flex-col items-center justify-center h-full text-center p-8 bg-white">
             <h2 className="text-2xl font-semibold mb-4 text-gray-800">Safari Can't Connect to the Server</h2>

@@ -7,29 +7,16 @@ export default function Notes() {
   const [message, setMessage] = useState('');
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
 
-  const handleSend = async () => {
+  const handleSend = () => {
     if (!message.trim()) return;
-    
+
     setStatus('sending');
-    try {
-      const res = await fetch('/api/send-message', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message }),
-      });
-      
-      if (res.ok) {
-        setStatus('success');
-        setMessage('');
-        setTimeout(() => setStatus('idle'), 3000);
-      } else {
-        setStatus('error');
-        setTimeout(() => setStatus('idle'), 3000);
-      }
-    } catch (error) {
-      setStatus('error');
-      setTimeout(() => setStatus('idle'), 3000);
-    }
+    const subject = encodeURIComponent('New message from your macOS Portfolio');
+    const body = encodeURIComponent(message.trim());
+    window.location.href = `mailto:rajathvinod122@gmail.com?subject=${subject}&body=${body}`;
+    setStatus('success');
+    setMessage('');
+    setTimeout(() => setStatus('idle'), 3000);
   };
 
   return (

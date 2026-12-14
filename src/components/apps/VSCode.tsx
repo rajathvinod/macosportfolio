@@ -26,7 +26,7 @@ export default function VSCode() {
   const [highlightedCode, setHighlightedCode] = useState('');
   const [terminalOutput, setTerminalOutput] = useState<string[]>([]);
   const [terminalInput, setTerminalInput] = useState('');
-  const { openApp, activeApp, setDevServerRunning } = useOSStore();
+  const { openApp, setDevServerRunning } = useOSStore();
   const terminalContainerRef = useRef<HTMLDivElement>(null);
   const terminalInputRef = useRef<HTMLInputElement>(null);
 
@@ -54,7 +54,7 @@ export default function VSCode() {
           theme: 'vitesse-dark',
         });
         if (isMounted) setHighlightedCode(html);
-      } catch (e) {
+      } catch {
         if (isMounted) setHighlightedCode(`<pre><code>${activeFile.content}</code></pre>`);
       }
     }

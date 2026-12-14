@@ -12,11 +12,11 @@ export default function TextEdit() {
           Welcome to my portfolio! I built this to feel like a real operating system right in your browser.
         </p>
         <p className="mb-4">
-          Here's a quick guide on how to get around:
+          Here&apos;s a quick guide on how to get around:
         </p>
         <ul className="list-disc pl-5 mb-4 space-y-2">
           <li><strong>VS Code:</strong> This is where the magic happens. Open the <span className="bg-gray-100 px-1 rounded text-pink-600">Terminal</span> inside VS Code and type <span className="bg-gray-100 px-1 rounded text-pink-600">npm run dev</span> to start the local development server.</li>
-          <li><strong>Safari:</strong> My web browser. It won't work until you start the dev server!</li>
+          <li><strong>Safari:</strong> My web browser. It won&apos;t work until you start the dev server!</li>
           <li><strong>Terminal:</strong> A fully interactive command line. Try typing <span className="bg-gray-100 px-1 rounded text-pink-600">help</span> or <span className="bg-gray-100 px-1 rounded text-pink-600">neofetch</span>.</li>
           <li><strong>Projects:</strong> Double click the Projects folder to jump right into the code.</li>
         </ul>

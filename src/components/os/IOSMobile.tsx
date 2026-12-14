@@ -29,7 +29,7 @@ const renderAppContent = (appId: string) => {
 };
 
 export default function IOSMobile() {
-  const { windows, activeApp, openApp, minimizeApp, closeApp, goHome, isDevServerRunning } = useOSStore();
+  const { windows, activeApp, openApp, goHome } = useOSStore();
   const [time, setTime] = useState<string>('');
 
   useEffect(() => {

@@ -4,6 +4,7 @@ export type Position = { x: number; y: number };
 export type Size = { width: number | string; height: number | string };
 export type WallpaperId = 'default' | 'sunset' | 'midnight' | 'aurora';
 export type SnapSide = 'left' | 'right' | 'full';
+export type ViewMode = 'os' | 'standard';
 
 export type OSWindow = {
   id: string;
@@ -32,6 +33,11 @@ interface OSState {
   isLocked: boolean;
   bootCycle: number;
   bouncingApp: string | null;
+  viewMode: ViewMode;
+  mobileWindowMode: boolean;
+  setViewMode: (mode: ViewMode) => void;
+  toggleViewMode: () => void;
+  toggleMobileWindowMode: () => void;
   setDevServerRunning: (running: boolean) => void;
   setWallpaper: (wallpaper: WallpaperId) => void;
   setBrightness: (brightness: number) => void;
@@ -58,24 +64,54 @@ interface OSState {
 
 const DEFAULT_SIZE: Size = { width: 800, height: 500 };
 
-function computeCascadePosition(openCount: number, size: Size): Position {
-  const offset = (openCount % 6) * 32;
+function createInitialWindows(): Record<string, OSWindow> {
+  return {
+    TextEdit: {
+      id: 'TextEdit',
+      appName: 'TextEdit',
+      title: 'README.md — Rajath Vinod',
+      isOpen: true,
+      isMinimized: false,
+      isMaximized: false,
+      zIndex: 11,
+      position: { x: 80, y: 52 },
+      size: { width: 640, height: 520 },
+    },
+  };
+}
+
+function clampWindowBounds(openCount: number, requestedSize: Size): { position: Position; size: Size } {
+  const offset = (openCount % 6) * 28;
   if (typeof window === 'undefined') {
-    return { x: 100 + offset, y: 70 + offset };
+    return {
+      position: { x: 100 + offset, y: 64 + offset },
+      size: requestedSize,
+    };
   }
-  const numericWidth = typeof size.width === 'number' ? size.width : 800;
-  const numericHeight = typeof size.height === 'number' ? size.height : 500;
-  const maxX = Math.max(40, window.innerWidth - numericWidth - 24);
-  const maxY = Math.max(44, window.innerHeight - numericHeight - 90);
-  const baseX = Math.min(Math.max(48, Math.round((window.innerWidth - numericWidth) / 2) - 40 + offset), maxX);
-  const baseY = Math.min(Math.max(48, 56 + offset), maxY);
-  return { x: baseX, y: baseY };
+
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
+  const rawW = typeof requestedSize.width === 'number' ? requestedSize.width : 800;
+  const rawH = typeof requestedSize.height === 'number' ? requestedSize.height : 500;
+
+  const clampedW = Math.min(rawW, Math.max(260, vw - 24));
+  const clampedH = Math.min(rawH, Math.max(220, vh - 116));
+
+  const maxX = Math.max(8, vw - clampedW - 8);
+  const maxY = Math.max(36, vh - clampedH - 84);
+  const x = Math.min(Math.max(12, Math.round((vw - clampedW) / 2) - 24 + offset), maxX);
+  const y = Math.min(Math.max(40, 48 + offset), maxY);
+
+  return {
+    position: { x, y },
+    size: { width: clampedW, height: clampedH },
+  };
 }
 
 export const useOSStore = create<OSState>((set) => ({
-  windows: {},
-  activeApp: 'Finder',
-  highestZIndex: 10,
+  windows: createInitialWindows(),
+  activeApp: 'TextEdit',
+  highestZIndex: 11,
   isDevServerRunning: false,
   wallpaper: 'default',
   brightness: 100,
@@ -86,7 +122,12 @@ export const useOSStore = create<OSState>((set) => ({
   isLocked: false,
   bootCycle: 0,
   bouncingApp: null,
+  viewMode: 'os',
+  mobileWindowMode: false,
 
+  setViewMode: (mode) => set({ viewMode: mode }),
+  toggleViewMode: () => set((state) => ({ viewMode: state.viewMode === 'os' ? 'standard' : 'os' })),
+  toggleMobileWindowMode: () => set((state) => ({ mobileWindowMode: !state.mobileWindowMode })),
   setDevServerRunning: (running) => set({ isDevServerRunning: running }),
   setWallpaper: (wallpaper) => set({ wallpaper }),
   setBrightness: (brightness) => set({ brightness: Math.min(100, Math.max(40, brightness)) }),
@@ -99,11 +140,13 @@ export const useOSStore = create<OSState>((set) => ({
   triggerRestart: () =>
     set((state) => ({
       bootCycle: state.bootCycle + 1,
-      windows: {},
-      activeApp: 'Finder',
+      windows: createInitialWindows(),
+      activeApp: 'TextEdit',
+      highestZIndex: 11,
       isLocked: false,
       aboutMacOpen: false,
       spotlightOpen: false,
+      viewMode: 'os',
     })),
 
   triggerBounce: (appId) => {
@@ -136,7 +179,7 @@ export const useOSStore = create<OSState>((set) => ({
       }
 
       const openCount = Object.values(state.windows).filter((w) => w.isOpen).length;
-      const position = defaultPosition ?? computeCascadePosition(openCount, defaultSize);
+      const bounds = clampWindowBounds(openCount, defaultSize);
 
       return {
         windows: {
@@ -149,8 +192,8 @@ export const useOSStore = create<OSState>((set) => ({
             isMinimized: false,
             isMaximized: false,
             zIndex: newZIndex,
-            position,
-            size: defaultSize,
+            position: defaultPosition ?? bounds.position,
+            size: bounds.size,
             url,
           },
         },
@@ -171,7 +214,7 @@ export const useOSStore = create<OSState>((set) => ({
       const nextActive =
         Object.values(newWindows)
           .filter((w) => w.isOpen && !w.isMinimized)
-          .sort((a, b) => b.zIndex - a.zIndex)[0]?.id || 'Finder';
+          .sort((a, b) => b.zIndex - a.zIndex)[0]?.id || '';
 
       return { windows: newWindows, activeApp: nextActive, isDevServerRunning: devServerRunning };
     });
@@ -186,7 +229,7 @@ export const useOSStore = create<OSState>((set) => ({
       const nextActive =
         Object.values(newWindows)
           .filter((w) => w.isOpen && !w.isMinimized)
-          .sort((a, b) => b.zIndex - a.zIndex)[0]?.id || 'Finder';
+          .sort((a, b) => b.zIndex - a.zIndex)[0]?.id || '';
       return { windows: newWindows, activeApp: nextActive };
     });
   },
@@ -242,7 +285,7 @@ export const useOSStore = create<OSState>((set) => ({
       for (const [key, win] of Object.entries(state.windows)) {
         nextWindows[key] = win.isOpen ? { ...win, isMinimized: true } : win;
       }
-      return { windows: nextWindows, activeApp: 'Finder' };
+      return { windows: nextWindows, activeApp: '' };
     });
   },
 
@@ -252,7 +295,7 @@ export const useOSStore = create<OSState>((set) => ({
       for (const [key, win] of Object.entries(state.windows)) {
         nextWindows[key] = { ...win, isOpen: false, isMaximized: false };
       }
-      return { windows: nextWindows, activeApp: 'Finder', isDevServerRunning: false };
+      return { windows: nextWindows, activeApp: '', isDevServerRunning: false };
     });
   },
 

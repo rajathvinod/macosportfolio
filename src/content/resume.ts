@@ -1,76 +1,146 @@
-export const experienceData = [
+export type ExperienceItem = {
+  company: string;
+  role: string;
+  period: string;
+  location: string;
+  highlights: string[];
+};
+
+export type ProjectItem = {
+  title: string;
+  subtitle: string;
+  tech: string[];
+  description: string;
+  link: string;
+};
+
+export const profileInfo = {
+  name: 'Rajath Vinod',
+  role: 'Frontend-Focused Software Engineer',
+  location: 'Bangalore, Karnataka, India',
+  email: 'rajathvinod122@gmail.com',
+  phone: '+91 6303297195',
+  github: 'https://github.com/rajathvinod',
+  linkedin: 'https://linkedin.com/in/rajath-vinod',
+  portfolioRepo: 'https://github.com/rajathvinod/macosportfolio',
+  summary:
+    'Frontend-focused Software Engineer with nearly 2 years of experience shipping production React and React Native applications using TypeScript, Next.js, and Expo. Led frontend development on a platform serving 93K+ registered users and contributed to a React Native app that grew 5x in 3 months.',
+  education: {
+    school: 'Indian Institute of Technology (Indian School of Mines) Dhanbad',
+    degree: 'Bachelor of Technology (B.Tech) — CGPA: 8.17 / 10.00',
+    period: 'Dec 2020 – May 2024',
+  },
+};
+
+export const experienceData: ExperienceItem[] = [
   {
-    company: "Unlox",
-    role: "Software Developer",
-    period: "July 2025 - Present",
+    company: 'Unlox',
+    role: 'Software Developer',
+    period: 'July 2025 – Present',
+    location: 'Bangalore, Karnataka',
     highlights: [
-      "Developed and shipped features across production platforms including PrepFree, Job Portal, and Blu App using Next.js, TypeScript, Node.js, and RESTful APIs.",
-      "Led frontend development for PrepFree using Next.js and TypeScript, scaling the platform to 93K+ users.",
-      "Developed the company website using Next.js, TypeScript, and Framer Motion with SSR, achieving a 95+ Lighthouse SEO score.",
-      "Integrated Razorpay, Cashfree, and PayU payment gateways end-to-end, implementing secure webhooks.",
-      "Developed backend microservices and RESTful APIs using Node.js, TypeScript, and MongoDB for a Job Portal adopted by 130+ companies.",
-      "Rebuilt Blu App v2 using React Native, Expo, and TypeScript, increasing user adoption by 5x (from 200+ to 1,000+ users)."
-    ]
+      'Rebuilt Blu App v2 (React Native, Expo, TypeScript) with reusable components and AI chat, driving 5x user growth from 200+ to 1,000+ users in 3 months.',
+      'Led frontend development for PrepFree v1 (93K+ registered users), shipping 50+ production screens in Next.js, React, and TypeScript.',
+      'Built the PrepFree Employer Dashboard from scratch using Next.js 15, TypeScript, Socket.IO real-time chat, web push notifications, AI job descriptions, and Jest tests.',
+      'Integrated Razorpay, Cashfree, and PayU payment gateways with async webhook verification for 1K+ monthly transactions.',
+    ],
   },
   {
-    company: "LaunchED Global",
-    role: "Web Developer Trainee",
-    period: "March 2025 - June 2025",
+    company: 'LaunchED Global',
+    role: 'Web Developer Trainee',
+    period: 'March 2025 – June 2025',
+    location: 'Bangalore, Karnataka',
     highlights: [
-      "Developed the company website using React.js and TypeScript with reusable components and dynamic routing.",
-      "Translated Figma designs into responsive, cross-browser user interfaces using Tailwind CSS.",
-      "Integrated SheetDB REST APIs with Google Sheets for real-time data synchronization.",
-      "Improved page load performance by 20% through code splitting and lazy loading."
-    ]
-  }
+      'Built and launched a responsive 6+ page website in React.js and TypeScript with a dynamic course catalog serving 15+ courses.',
+      'Integrated SheetDB REST APIs with Google Sheets to sync 3K+ monthly leads in real time.',
+      'Improved page load performance by 20% through code splitting and lazy loading.',
+    ],
+  },
 ];
 
-export const projectsData = [
+export const projectsData: ProjectItem[] = [
   {
-    title: "Chit-Chat (Full-Stack Chat App)",
-    tech: ["React.js", "TypeScript", "Node.js", "Express", "Socket.IO", "MongoDB"],
-    description: "A real-time chat application with JWT authentication, private and group messaging, and bidirectional Socket.IO communication over WebSockets.",
-    link: "#"
+    title: 'DeskPilot',
+    subtitle: 'Remote Desktop Control App',
+    tech: ['React Native', 'Expo', 'TypeScript', 'Fastify', 'Python', 'WebSockets'],
+    description:
+      'Control a Windows PC from an Android phone with live screenshots, tap-to-click, keyboard input, and AI-driven natural-language commands over a secure outbound-only WebSocket architecture.',
+    link: 'https://github.com/rajathvinod/DeskPilot',
   },
   {
-    title: "Portfolio Website",
-    tech: ["HTML", "CSS", "JavaScript", "GSAP"],
-    description: "A responsive portfolio website with GSAP scroll animations and optimized asset loading, improving page load performance by 30%.",
-    link: "https://github.com/rajathvinod"
-  }
+    title: 'PageStreak',
+    subtitle: 'Reading Habit Tracker',
+    tech: ['React Native', 'Expo', 'Express', 'PostgreSQL', 'Drizzle ORM', 'Google Gen AI SDK'],
+    description:
+      'Full-stack mobile reading tracker enabling users to manage personal libraries, log reading sessions, authenticate via JWT, and generate personalized reading insights with Google Gen AI.',
+    link: 'https://github.com/rajathvinod/PageStreak',
+  },
+  {
+    title: 'Chit-Chat',
+    subtitle: 'Real-Time Full-Stack Chat App',
+    tech: ['React.js', 'TypeScript', 'Node.js', 'Express', 'Socket.IO', 'MongoDB'],
+    description:
+      'Real-time messaging platform featuring JWT authentication, private and group rooms, and low-latency bidirectional Socket.IO communication over WebSockets.',
+    link: 'https://github.com/rajathvinod/Chit-Chat',
+  },
 ];
+
+export const skillsData = {
+  primary: [
+    'React Native',
+    'Expo',
+    'React.js',
+    'Next.js',
+    'TypeScript',
+    'JavaScript (ES6+)',
+    'Redux',
+    'Zustand',
+    'Jest',
+    'Tailwind CSS',
+    'REST APIs',
+    'Socket.IO',
+    'Node.js',
+    'Express.js',
+    'PostgreSQL',
+    'MongoDB',
+  ],
+  familiar: [
+    'Python',
+    'C++',
+    'SQL',
+    'Fastify',
+    'Prisma',
+    'Drizzle ORM',
+    'Framer Motion',
+    'Docker',
+    'AWS (EC2, S3, Amplify)',
+    'Nginx',
+    'CI/CD',
+  ],
+  ai: ['Google Gen AI SDK', 'AI API Integration', 'AI-Assisted Tooling'],
+};
 
 export const resumeContent = {
   about: `## About Me
 
-Full-stack developer with 1.5+ years of professional experience building production applications using React.js, Next.js, TypeScript, and Node.js. 
-Experienced in RESTful APIs, backend microservices, MongoDB, authentication and authorization, payment integrations, and CI/CD, with production platforms serving 93K+ users and adopted by 130+ companies.
+${profileInfo.summary}
 
 ### Education
-**Indian Institute of Technology (Indian School of Mines) Dhanbad**
-Bachelor of Technology (CGPA: 8.17 / 10.00)
-Dec 2020 – May 2024`,
+**${profileInfo.education.school}**
+${profileInfo.education.degree}
+${profileInfo.education.period}`,
   experience: JSON.stringify(experienceData, null, 2),
   projects: `import { Project } from './types';\n\nexport const projects: Project[] = ${JSON.stringify(projectsData, null, 2)};`,
-  skills: JSON.stringify(
-    {
-      languages: ["C++", "JavaScript (ES6+)", "TypeScript", "Python"],
-      frameworks: ["React.js", "React Native", "Next.js", "Node.js", "Express.js"],
-      styling: ["HTML5", "CSS3", "Tailwind CSS", "Material-UI", "Framer Motion"],
-      tools: ["Git", "GitHub", "Postman", "npm", "Figma", "Docker", "AWS", "Vercel"]
-    },
-    null,
-    2
-  ),
+  skills: JSON.stringify(skillsData, null, 2),
   contact: `## Contact
 
 Feel free to reach out to me!
 
-- **Email:** rajathvinod122@gmail.com
-- **LinkedIn:** [rajath-vinod](https://linkedin.com/in/rajath-vinod)
-- **GitHub:** [rajathvinod](https://github.com/rajathvinod)
-- **Phone:** +91 6303297195
-- **Location:** Bangalore, Karnataka, India`
+- **Email:** ${profileInfo.email}
+- **LinkedIn:** [rajath-vinod](${profileInfo.linkedin})
+- **GitHub:** [rajathvinod](${profileInfo.github})
+- **Phone:** ${profileInfo.phone}
+- **Location:** ${profileInfo.location}`,
 };
 
 export const fileSystem = [
@@ -79,5 +149,14 @@ export const fileSystem = [
   { name: '03-projects', files: [{ name: 'projects.ts', language: 'typescript', content: resumeContent.projects }] },
   { name: '04-skills', files: [{ name: 'skills.json', language: 'json', content: resumeContent.skills }] },
   { name: '05-contact', files: [{ name: 'contact.md', language: 'markdown', content: resumeContent.contact }] },
-  { name: '99-instructions', files: [{ name: 'README.md', language: 'markdown', content: `# How to run this project\n\n1. Open the integrated terminal below.\n2. Type \`npm run dev\` and press Enter.\n3. The dev server will start and open Safari automatically.` }] },
+  {
+    name: '99-instructions',
+    files: [
+      {
+        name: 'README.md',
+        language: 'markdown',
+        content: `# How to run this project\n\n1. Open the integrated terminal below.\n2. Type \`npm run dev\` and press Enter.\n3. The dev server will start and open Safari automatically.`,
+      },
+    ],
+  },
 ];

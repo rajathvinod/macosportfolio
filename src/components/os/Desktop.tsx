@@ -1,25 +1,27 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
+import dynamic from 'next/dynamic';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 import MenuBar from './MenuBar';
 import Dock from './Dock';
 import Spotlight from './Spotlight';
 import Window from './Window';
-import AboutMacModal from './AboutMacModal';
-import LockScreen from './LockScreen';
 import { useOSStore, type WallpaperId } from '@/store/useOSStore';
-import VSCode from '../apps/VSCode';
-import Safari from '../apps/Safari';
-import Notes from '../apps/Notes';
-import Terminal from '../apps/Terminal';
-import Finder from '../apps/Finder';
-import TextEdit from '../apps/TextEdit';
-import Preview from '../apps/Preview';
-import BgImg from '../../../public/BgImgRajath.png';
+import BgImg from '../../../public/BgImgRajath.jpg';
 import { toggleFullscreen, isFullscreenActive } from '@/utils/fullscreen';
 import { playUiTap } from '@/utils/sound';
+
+const VSCode = dynamic(() => import('../apps/VSCode'), { ssr: false });
+const Safari = dynamic(() => import('../apps/Safari'), { ssr: false });
+const Notes = dynamic(() => import('../apps/Notes'), { ssr: false });
+const Terminal = dynamic(() => import('../apps/Terminal'), { ssr: false });
+const Finder = dynamic(() => import('../apps/Finder'), { ssr: false });
+const TextEdit = dynamic(() => import('../apps/TextEdit'), { ssr: false });
+const Preview = dynamic(() => import('../apps/Preview'), { ssr: false });
+const AboutMacModal = dynamic(() => import('./AboutMacModal'), { ssr: false });
+const LockScreen = dynamic(() => import('./LockScreen'), { ssr: false });
 
 const PdfIcon = () => (
   <svg viewBox="0 0 64 64" width="44" height="44" className="drop-shadow-md">

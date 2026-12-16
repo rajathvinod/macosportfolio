@@ -3,7 +3,7 @@
 import { useState, useRef } from 'react';
 import Image from 'next/image';
 import { ChevronLeft, ChevronRight, RotateCw, Shield, Search, Play, ExternalLink } from 'lucide-react';
-import { experienceData, projectsData } from '@/content/resume';
+import { experienceData, projectsData, profileInfo } from '@/content/resume';
 import { useOSStore } from '@/store/useOSStore';
 import RajathPixel from '../../../public/RajathPixel.png';
 
@@ -200,10 +200,7 @@ export default function Safari() {
                 <div className="relative bg-[#FFFCF2] p-8 md:p-12 shadow-sm border border-gray-200 rotate-[2deg] flex-1">
                   <div className="tape" style={{ top: '-12px', left: '20%', transform: 'rotate(5deg)' }}></div>
                   <div className="font-hand text-xl md:text-2xl leading-relaxed text-gray-800">
-                    Full-stack developer with 1.5+ years of professional experience building production applications using React.js, Next.js, TypeScript, and Node.js.
-                    <br />
-                    <br />
-                    Experienced in RESTful APIs, backend microservices, MongoDB, authentication and authorization, payment integrations, and CI/CD, with production platforms serving 93K+ users and adopted by 130+ companies.
+                    {profileInfo.summary}
                   </div>
 
                   {/* Skill Badges */}

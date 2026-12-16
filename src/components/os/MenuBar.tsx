@@ -13,6 +13,8 @@ import {
   Maximize2,
   Sun,
   Image as ImageIcon,
+  LayoutTemplate,
+  Mail,
 } from 'lucide-react';
 import { useOSStore, type WallpaperId } from '@/store/useOSStore';
 import { toggleFullscreen, isFullscreenActive } from '@/utils/fullscreen';
@@ -57,6 +59,7 @@ export default function MenuBar() {
     toggleSound,
     wifiEnabled,
     toggleWifi,
+    setViewMode,
   } = useOSStore();
 
   const [time, setTime] = useState<Date | null>(null);
@@ -129,6 +132,7 @@ export default function MenuBar() {
       { label: 'Copy Portfolio Email', action: () => navigator.clipboard?.writeText('rajathvinod122@gmail.com') },
     ],
     View: [
+      { label: 'View as Standard Site', action: () => setViewMode('standard') },
       {
         label: isFullscreenActive() ? 'Exit Full Screen' : 'Enter Full Screen',
         shortcut: 'F11',
@@ -259,6 +263,27 @@ export default function MenuBar() {
 
       {/* Right side */}
       <div className="flex items-center space-x-1 text-white/90">
+        <button
+          onClick={() => {
+            playUiTap(soundEnabled);
+            setViewMode('standard');
+          }}
+          className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 mr-1 rounded-md bg-white/10 hover:bg-white/20 border border-white/15 text-[11px] font-medium transition-colors cursor-pointer"
+          title="Switch to Standard Recruiter Site"
+        >
+          <LayoutTemplate size={12} />
+          <span>Standard Site</span>
+        </button>
+
+        <a
+          href="mailto:rajathvinod122@gmail.com"
+          className="hidden lg:inline-flex items-center gap-1 px-2 py-0.5 mr-1 rounded-md hover:bg-white/10 text-[11px] text-white/85 transition-colors"
+          title="Email rajathvinod122@gmail.com"
+        >
+          <Mail size={12} />
+          <span>Contact</span>
+        </a>
+
         {/* Wi-Fi */}
         <div className="relative">
           <button

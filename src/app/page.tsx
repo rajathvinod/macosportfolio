@@ -1,16 +1,20 @@
 'use client';
 
 import React, { useState } from 'react';
-import Desktop from '@/components/os/Desktop';
-import IOSMobile from '@/components/os/IOSMobile';
+import dynamic from 'next/dynamic';
 import BootSequence from '@/components/os/BootSequence';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
 import { useOSStore } from '@/store/useOSStore';
+
+const Desktop = dynamic(() => import('@/components/os/Desktop'), { ssr: false });
+const IOSMobile = dynamic(() => import('@/components/os/IOSMobile'), { ssr: false });
+const StandardPortfolio = dynamic(() => import('@/components/StandardPortfolio'), { ssr: false });
 
 function PortfolioOS() {
   const [isBooted, setIsBooted] = useState(false);
   const [showDesktop, setShowDesktop] = useState(false);
   const isMobile = useMediaQuery('(max-width: 768px)');
+  const viewMode = useOSStore((s) => s.viewMode);
 
   const handleBootComplete = () => {
     setIsBooted(true);
@@ -18,6 +22,14 @@ function PortfolioOS() {
       setShowDesktop(true);
     }, 100);
   };
+
+  if (viewMode === 'standard') {
+    return (
+      <main className="h-full w-full bg-[#070B19]">
+        <StandardPortfolio />
+      </main>
+    );
+  }
 
   return (
     <main className="h-full w-full bg-black">

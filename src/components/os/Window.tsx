@@ -33,8 +33,20 @@ export default function Window({ id, children }: WindowProps) {
   const { title, isOpen, isMinimized, isMaximized, zIndex, position, size } = windowState;
   const isActive = activeApp === id;
 
+  const isNarrow = typeof window !== 'undefined' && window.innerWidth < 640;
+  const effectiveWidth =
+    isNarrow && typeof size.width === 'number' ? Math.min(size.width, window.innerWidth - 16) : size.width;
+  const effectiveHeight =
+    isNarrow && typeof size.height === 'number' ? Math.min(size.height, window.innerHeight - 110) : size.height;
+  const effectivePos = isNarrow
+    ? {
+        x: Math.max(8, Math.min(position.x, window.innerWidth - 268)),
+        y: Math.max(32, Math.min(position.y, window.innerHeight - 240)),
+      }
+    : position;
+
   const detectSnapSide = (x: number, y: number, width: number): SnapSide | null => {
-    if (typeof window === 'undefined') return null;
+    if (typeof window === 'undefined' || isNarrow) return null;
     if (y <= 34) return 'full';
     if (x <= 14) return 'left';
     if (x + width >= window.innerWidth - 14) return 'right';
@@ -43,7 +55,6 @@ export default function Window({ id, children }: WindowProps) {
 
   return (
     <>
-      {/* Snap Preview Overlay */}
       {snapPreview && (
         <div
           className="fixed z-[95] pointer-events-none rounded-xl bg-white/15 border-2 border-white/40 backdrop-blur-md transition-all duration-150"
@@ -62,25 +73,25 @@ export default function Window({ id, children }: WindowProps) {
           <Rnd
             key={`rnd-${id}`}
             default={{
-              x: position.x,
-              y: position.y,
-              width: size.width,
-              height: size.height,
+              x: effectivePos.x,
+              y: effectivePos.y,
+              width: effectiveWidth,
+              height: effectiveHeight,
             }}
-            position={isMaximized ? { x: 0, y: 28 } : position}
-            size={isMaximized ? { width: '100%', height: 'calc(100vh - 28px)' } : size}
-            minWidth={320}
-            minHeight={220}
+            position={isMaximized ? { x: 0, y: 28 } : effectivePos}
+            size={isMaximized ? { width: '100%', height: 'calc(100vh - 28px)' } : { width: effectiveWidth, height: effectiveHeight }}
+            minWidth={260}
+            minHeight={200}
             bounds="parent"
             dragHandleClassName="window-titlebar"
             onDrag={(e, d) => {
               if (isMaximized) return;
-              const numericWidth = typeof size.width === 'number' ? size.width : 800;
+              const numericWidth = typeof effectiveWidth === 'number' ? effectiveWidth : 340;
               setSnapPreview(detectSnapSide(d.x, d.y, numericWidth));
             }}
             onDragStop={(e, d) => {
               if (isMaximized) return;
-              const numericWidth = typeof size.width === 'number' ? size.width : 800;
+              const numericWidth = typeof effectiveWidth === 'number' ? effectiveWidth : 340;
               const side = detectSnapSide(d.x, d.y, numericWidth);
               setSnapPreview(null);
               if (side) {
@@ -96,6 +107,7 @@ export default function Window({ id, children }: WindowProps) {
               }
             }}
             onMouseDown={() => focusApp(id)}
+            onTouchStart={() => focusApp(id)}
             style={{ zIndex, pointerEvents: isMinimized ? 'none' : 'auto' }}
             disableDragging={isMaximized}
             enableResizing={!isMaximized}
@@ -112,20 +124,19 @@ export default function Window({ id, children }: WindowProps) {
                 isActive ? 'border-white/20 shadow-[0_24px_60px_rgba(0,0,0,0.65)]' : 'border-white/10 shadow-xl'
               } ${isMaximized ? 'rounded-none border-none' : 'rounded-xl'}`}
             >
-              {/* Titlebar */}
+              {/* Titlebar (touch-none enables smooth touch dragging) */}
               <div
-                className="window-titlebar h-11 flex items-center justify-between px-4 border-b border-white/10 select-none shrink-0"
+                className="window-titlebar touch-none h-11 flex items-center justify-between px-4 border-b border-white/10 select-none shrink-0 cursor-grab active:cursor-grabbing"
                 onDoubleClick={() => maximizeApp(id)}
               >
                 <div className="flex space-x-2 group/lights">
-                  {/* Close */}
                   <button
                     onClick={(e) => {
                       e.stopPropagation();
                       playWindowSwoosh(soundEnabled, false);
                       closeApp(id);
                     }}
-                    className={`w-3 h-3 rounded-full border flex items-center justify-center transition-colors ${
+                    className={`w-3.5 h-3.5 sm:w-3 sm:h-3 rounded-full border flex items-center justify-center transition-colors ${
                       isActive
                         ? 'bg-[#FF5F56] border-[#E0443E]'
                         : 'bg-white/20 border-white/10 group-hover/lights:bg-[#FF5F56] group-hover/lights:border-[#E0443E]'
@@ -137,14 +148,13 @@ export default function Window({ id, children }: WindowProps) {
                     </span>
                   </button>
 
-                  {/* Minimize */}
                   <button
                     onClick={(e) => {
                       e.stopPropagation();
                       playWindowSwoosh(soundEnabled, false);
                       minimizeApp(id);
                     }}
-                    className={`w-3 h-3 rounded-full border flex items-center justify-center transition-colors ${
+                    className={`w-3.5 h-3.5 sm:w-3 sm:h-3 rounded-full border flex items-center justify-center transition-colors ${
                       isActive
                         ? 'bg-[#FFBD2E] border-[#DEA123]'
                         : 'bg-white/20 border-white/10 group-hover/lights:bg-[#FFBD2E] group-hover/lights:border-[#DEA123]'
@@ -156,13 +166,12 @@ export default function Window({ id, children }: WindowProps) {
                     </span>
                   </button>
 
-                  {/* Maximize */}
                   <button
                     onClick={(e) => {
                       e.stopPropagation();
                       maximizeApp(id);
                     }}
-                    className={`w-3 h-3 rounded-full border flex items-center justify-center transition-colors ${
+                    className={`w-3.5 h-3.5 sm:w-3 sm:h-3 rounded-full border flex items-center justify-center transition-colors ${
                       isActive
                         ? 'bg-[#27C93F] border-[#1AAB29]'
                         : 'bg-white/20 border-white/10 group-hover/lights:bg-[#27C93F] group-hover/lights:border-[#1AAB29]'
@@ -176,7 +185,7 @@ export default function Window({ id, children }: WindowProps) {
                 </div>
 
                 <div
-                  className={`flex-1 text-center text-xs sm:text-sm font-semibold pr-12 cursor-default transition-colors ${
+                  className={`flex-1 text-center text-xs sm:text-sm font-semibold pr-10 cursor-default truncate transition-colors ${
                     isActive ? 'text-white/90' : 'text-white/45'
                   }`}
                 >

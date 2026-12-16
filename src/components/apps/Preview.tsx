@@ -4,7 +4,7 @@ import { useState } from 'react';
 import Image, { type StaticImageData } from 'next/image';
 import { ZoomIn, ZoomOut, RotateCw, RotateCcw } from 'lucide-react';
 import { useOSStore } from '@/store/useOSStore';
-import BgImg from '../../../public/BgImgRajath.png';
+import BgImg from '../../../public/BgImgRajath.jpg';
 import RajathPixel from '../../../public/RajathPixel.png';
 
 export default function Preview() {
